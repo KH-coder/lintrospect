@@ -13,6 +13,26 @@ English | [繁體中文](README.md)
 
 ## Installation
 
+### Prebuilt binary (recommended, no Rust required)
+
+macOS / Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.ps1 | iex
+```
+
+Prebuilt binaries are available for Windows x86_64, Linux x86_64, and macOS x86_64 / arm64. The installer downloads the matching binary from [GitHub Releases](https://github.com/KH-coder/lintrospect/releases), verifies its SHA-256 checksum, and installs it to `~/.local/bin` (macOS / Linux) or `%LOCALAPPDATA%\lintrospect\bin` (Windows, where it is also added to the user PATH). You can also download the archive directly from the Releases page. If `~/.local/bin` is not on your PATH, the macOS / Linux installer prints the line you need to add.
+
+Set `LINTROSPECT_VERSION` (for example `v0.1.0`) to pin a release, or `LINTROSPECT_INSTALL_DIR` to choose the install directory.
+
+### From source (requires Rust)
+
 ```bash
 cargo install --path .
 ```

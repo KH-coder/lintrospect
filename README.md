@@ -13,11 +13,31 @@
 
 ## 安裝
 
+### 預編譯 binary（推薦，唔需要 Rust）
+
+macOS／Linux：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.sh | sh
+```
+
+Windows（PowerShell）：
+
+```powershell
+irm https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.ps1 | iex
+```
+
+現時提供 Windows x86_64、Linux x86_64、macOS x86_64／arm64 嘅 binary。Installer 會由 [GitHub Releases](https://github.com/KH-coder/lintrospect/releases) 下載對應平台嘅 binary、驗證 SHA-256，然後安裝到 `~/.local/bin`（macOS／Linux）或 `%LOCALAPPDATA%\lintrospect\bin`（Windows，並加入 user PATH）。亦可以喺 Releases 頁面直接下載 archive。如果 `~/.local/bin` 唔喺 PATH，macOS／Linux installer 會提示你將佢加返。
+
+可用 `LINTROSPECT_VERSION` 指定版本（例如 `v0.1.0`），或用 `LINTROSPECT_INSTALL_DIR` 指定安裝目錄。
+
+### 由原始碼安裝（需要 Rust）
+
 ```bash
 cargo install --path .
 ```
 
-或者用 `cargo build --release`，binary 會喺 `target/release/lintrospect`（Windows 係 `lintrospect.exe`）。
+或者用 `cargo build --release`；binary 會喺 `target/release/lintrospect`（Windows 係 `lintrospect.exe`）。
 
 ## 指令例子
 

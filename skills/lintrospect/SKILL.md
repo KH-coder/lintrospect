@@ -7,6 +7,11 @@ description: Use when the user corrects an AI agent mistake, when the same kind 
 
 `lintrospect` records corrections in `.lintrospect/` and flags repeated mistake tags. It only records and prompts; it does not add or run checks for you.
 
+If `lintrospect` is not available, install the prebuilt binary instead of installing Rust:
+- macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.sh | sh`
+- Windows PowerShell: `irm https://raw.githubusercontent.com/KH-coder/lintrospect/main/scripts/install.ps1 | iex`
+Confirm `lintrospect --version` works before continuing. If `~/.local/bin` is not on PATH on macOS / Linux, add it or invoke the installed binary by its absolute path.
+
 1. **After the user corrects you**, fix the mistake, then log it with a kebab-case tag (for example `rust-no-unwrap`). Reuse an existing tag whenever possible; run `lintrospect list` to see existing rule tags and uncovered tags.
    ```bash
    lintrospect log --tag <kebab-case-tag> --summary "<what went wrong>" --source "<where the correction came from>"
