@@ -1,5 +1,7 @@
 # lintrospect
 
+[English](README.en.md) | 繁體中文
+
 `lintrospect` 用嚟記錄 AI agent 被用家糾正嘅錯誤。同一個 tag 出現到第二次而未有對應 rule，佢會提示 agent 將錯誤變成確定性檢查（改結構、lint、type check 或 test），而唔係靠文字說明。CLI 只會記錄同提示，唔會代你寫 lint rule、跑 linter，亦唔會呼叫網絡或 LLM。
 
 ## 資料邊界
